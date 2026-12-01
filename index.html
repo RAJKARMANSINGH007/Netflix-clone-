@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Netflix Clone</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+background:black;
+color:white;
+overflow-x:hidden;
+}
+
+
+
+.main{
+background-image:url("https://assets.nflxext.com/ffe/siteui/vlv3/9e0f3c21-hero-bg.jpg");
+height:100vh;
+background-size:cover;
+background-position:center;
+position:relative;
+animation:fadeHero 2s ease-in-out;
+}
+
+@keyframes fadeHero{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+.main::before{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+}
+
+/* NAVBAR */
+
+.nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 50px;
+position:relative;
+z-index:1;
+}
+
+.logo{
+color:red;
+font-size:32px;
+font-weight:bold;
+letter-spacing:2px;
+animation:slideDown 1s ease;
+}
+
+@keyframes slideDown{
+from{transform:translateY(-40px); opacity:0;}
+to{transform:translateY(0); opacity:1;}
+}
+
+.signin{
+background:red;
+border:none;
+padding:8px 18px;
+color:white;
+cursor:pointer;
+border-radius:4px;
+transition:0.3s;
+}
+
+.signin:hover{
+background:#e50914;
+box-shadow:0 0 10px red;
+}
+
+/* CONTENT */
+
+.content{
+position:relative;
+z-index:1;
+height:85%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.content h1{
+font-size:48px;
+margin-bottom:20px;
+animation:slideUp 1.5s ease;
+}
+
+.content p{
+animation:slideUp 2s ease;
+}
+
+@keyframes slideUp{
+from{transform:translateY(50px); opacity:0;}
+to{transform:translateY(0); opacity:1;}
+}
+
+.email-box{
+display:flex;
+margin-top:20px;
+animation:slideUp 2.5s ease;
+}
+
+.email-box input{
+padding:15px;
+width:300px;
+border:none;
+outline:none;
+}
+
+.email-box button{
+padding:15px 25px;
+background:red;
+color:white;
+border:none;
+cursor:pointer;
+transition:0.3s;
+}
+
+.email-box button:hover{
+background:#e50914;
+box-shadow:0 0 15px red;
+}
+
+/* MOVIES SECTION */
+
+.movies{
+padding:50px;
+opacity:0;
+transform:translateY(50px);
+transition:1s;
+}
+
+.movies.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.movies h2{
+margin:40px 0 15px 0;
+font-size:22px;
+}
+
+/* MOVIE ROW */
+
+.movie-row{
+display:flex;
+gap:15px;
+overflow-x:auto;
+padding-bottom:20px;
+}
+
+.movie-row::-webkit-scrollbar{
+display:none;
+}
+
+.movie-row img{
+width:200px;
+border-radius:6px;
+transition:0.4s;
+cursor:pointer;
+}
+
+.movie-row img:hover{
+transform:scale(1.2);
+box-shadow:0 10px 25px rgba(255,0,0,0.6);
+z-index:5;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+.content h1{
+font-size:30px;
+}
+
+.email-box{
+flex-direction:column;
+}
+
+.email-box input{
+width:100%;
+margin-bottom:10px;
+}
+
+.movies{
+padding:20px;
+}
+
+.movie-row img{
+width:140px;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="main">
+
+<div class="nav">
+<div class="logo">NETFLIX</div>
+<button class="signin">Sign In</button>
+</div>
+
+<div class="content">
+<h1>Unlimited movies, TV shows and more</h1>
+<p>Watch anywhere. Cancel anytime.</p>
+
+<div class="email-box">
+<input type="email" placeholder="Email address">
+<button>Get Started ></button>
+</div>
+
+</div>
+</div>
+
+<div class="movies" id="moviesSection">
+
+<h2>Popular on Netflix</h2>
+<div class="movie-row">
+<img src="https://image.tmdb.org/t/p/w500/x2LSRK2Cm7MZhjluni1msVJ3wDF.jpg">
+<img src="https://image.tmdb.org/t/p/w500/reEMJA1uzscCbkpeRJeTT2bjqUp.jpg">
+<img src="https://image.tmdb.org/t/p/w500/9PFonBhy4cQy7Jz20NpMygczOkv.jpg">
+<img src="https://image.tmdb.org/t/p/w500/wlfDxbGEsW58vGhFljKkcR5IxDj.jpg">
+<img src="https://image.tmdb.org/t/p/w500/7vjaCdMw15FEbXyLQTVa04URsPm.jpg">
+</div>
+
+<h2>Trending Now</h2>
+<div class="movie-row">
+<img src="https://image.tmdb.org/t/p/w500/1XDDXPXGiI8id7MrUxK36ke7gkX.jpg">
+<img src="https://image.tmdb.org/t/p/w500/5GA3vV1aWWHTSDO5eno8V5zDo8r.jpg">
+<img src="https://image.tmdb.org/t/p/w500/6KErczPBROQty7QoIsaa6wJYXZi.jpg">
+<img src="https://image.tmdb.org/t/p/w500/8kOWDBK6XlPUzckuHDo3wwVRFwt.jpg">
+</div>
+
+<h2>Action Movies</h2>
+<div class="movie-row">
+<img src="https://image.tmdb.org/t/p/w500/4k4Yz08WGfKjvuP3r5wWEu9Zb2F.jpg">
+<img src="https://image.tmdb.org/t/p/w500/mbmzWunJw0bs9VAdZmkHOHecJbE.jpg">
+<img src="https://image.tmdb.org/t/p/w500/bOFaAXmWWXC3Rbv4u4uM9ZSzRXP.jpg">
+<img src="https://image.tmdb.org/t/p/w500/vZloFAK7NmvMGKE7VkF5UHaz0I.jpg">
+</div>
+
+</div>
+
+<script>
+
+
+window.addEventListener("scroll", function(){
+let section = document.getElementById("moviesSection");
+let position = section.getBoundingClientRect().top;
+let screenPosition = window.innerHeight / 1.2;
+
+if(position < screenPosition){
+section.classList.add("show");
+}
+});
+
+</script>
+
+</body>
+</html>
